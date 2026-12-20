@@ -103,6 +103,17 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 /* 進度卡 */
 .hero-side{display:flex;flex-direction:column;gap:14px}
+.book-cover{margin:0 auto;width:min(100%,330px);aspect-ratio:2/3;border-radius:4px 10px 10px 4px;overflow:hidden;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 1px rgba(201,162,39,.35),-6px 0 0 -2px #0a0e16,inset 10px 0 14px -8px rgba(0,0,0,.7);transform:perspective(1200px) rotateY(-6deg);transition:transform .5s ease}
+.book-cover:hover{transform:perspective(1200px) rotateY(0) translateY(-4px)}
+.book-cover svg{display:block;width:100%;height:100%}
+.book-cover .cv-serif{font-family:var(--serif)}
+.book-cover .cv-mono{font-family:var(--mono)}
+.book-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.07) 0,transparent 18%,transparent 70%,rgba(255,255,255,.04) 100%);pointer-events:none}
+@keyframes cvPulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes cvDash{to{stroke-dashoffset:-60}}
+.cv-pulse{animation:cvPulse 3.2s ease-in-out infinite}
+.cv-flow{stroke-dasharray:4 8;animation:cvDash 5s linear infinite}
+@media(prefers-reduced-motion:reduce){.cv-pulse,.cv-flow{animation:none}.book-cover{transition:none}}
 .progress-card{border:1px solid var(--line-strong);border-radius:14px;background:rgba(15,21,31,.72);backdrop-filter:blur(8px);padding:18px 18px 16px;box-shadow:0 18px 50px var(--shadow)}
 .pc-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
 .pc-title{font-size:12px;letter-spacing:.22em;color:var(--muted);font-family:var(--mono);text-transform:uppercase}
@@ -434,6 +445,67 @@ body.zen .main{padding-top:56px}
       </div>
 
       <div class="hero-side">
+        <figure class="book-cover" aria-label="《織網者》小說封面">
+          <svg viewBox="0 0 600 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="織網者 The Fabric Weaver 封面">
+            <defs>
+              <linearGradient id="cvBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1019"/><stop offset=".55" stop-color="#121a28"/><stop offset="1" stop-color="#070a11"/></linearGradient>
+              <radialGradient id="cvSun" cx=".5" cy=".38" r=".5"><stop offset="0" stop-color="#e6c14a" stop-opacity=".55"/><stop offset=".45" stop-color="#c9a227" stop-opacity=".12"/><stop offset="1" stop-color="#c9a227" stop-opacity="0"/></radialGradient>
+              <radialGradient id="cvRed" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff7a55"/><stop offset="1" stop-color="#d05a3f" stop-opacity="0"/></radialGradient>
+              <linearGradient id="cvGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5e6a8"/><stop offset=".5" stop-color="#d9b43a"/><stop offset="1" stop-color="#9c7a18"/></linearGradient>
+              <linearGradient id="cvFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".75" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <mask id="cvMask"><rect width="600" height="900" fill="url(#cvFade)"/></mask>
+              <pattern id="cvWarp" width="12" height="900" patternUnits="userSpaceOnUse"><path d="M6 0V900" stroke="#e8e2d0" stroke-opacity=".07"/></pattern>
+            </defs>
+            <rect width="600" height="900" fill="url(#cvBg)"/>
+            <rect width="600" height="900" fill="url(#cvWarp)"/>
+            <rect width="600" height="900" fill="url(#cvSun)"/>
+
+            <!-- 經線：從上方垂落的絲線 -->
+            <g mask="url(#cvMask)" stroke="#d9b43a" stroke-width="1" fill="none">
+              <path d="M60 0V520M120 0V470M180 0C180 200 230 260 300 330M240 0C240 180 270 260 300 330M300 0V330M360 0C360 180 330 260 300 330M420 0C420 200 370 260 300 330M480 0V470M540 0V520" stroke-opacity=".55"/>
+            </g>
+
+            <!-- 緯線：織入的橫絲 -->
+            <g fill="none" stroke-width="1.3">
+              <path d="M0 420C100 380 180 460 300 420S500 380 600 430" stroke="#5fb0a6" stroke-opacity=".5"/>
+              <path d="M0 450C110 410 190 490 300 450S490 410 600 460" stroke="#d9b43a" stroke-opacity=".45"/>
+              <path d="M0 480C120 440 200 520 300 480S480 440 600 490" stroke="#5fb0a6" stroke-opacity=".4"/>
+              <path d="M0 510C130 470 210 550 300 510S470 470 600 520" stroke="#d9b43a" stroke-opacity=".32"/>
+              <path d="M0 540C140 500 220 580 300 540S460 500 600 550" stroke="#5fb0a6" stroke-opacity=".25"/>
+            </g>
+
+            <!-- 眼：被看見 -->
+            <g transform="translate(300 330)">
+              <ellipse rx="150" ry="62" fill="#0a0e16" fill-opacity=".55" stroke="url(#cvGold)" stroke-width="2"/>
+              <ellipse rx="120" ry="46" fill="none" stroke="#d9b43a" stroke-opacity=".4" stroke-dasharray="2 6"/>
+              <circle r="52" fill="#10151f" stroke="#5fb0a6" stroke-width="1.5"/>
+              <circle r="38" fill="none" stroke="#5fb0a6" stroke-opacity=".55" stroke-dasharray="3 5" class="cv-flow"/>
+              <g stroke="#5fb0a6" stroke-opacity=".7" fill="none"><path d="M-30 -20L0 -34L32 -14L26 22L-8 32L-34 14Z"/><path d="M-30 -20L26 22M0 -34L-8 32M32 -14L-34 14" stroke-opacity=".35"/></g>
+              <g fill="#e6c14a"><circle cx="-30" cy="-20" r="3"/><circle cy="-34" r="3"/><circle cx="32" cy="-14" r="3"/><circle cx="26" cy="22" r="3"/><circle cx="-8" cy="32" r="3"/></g>
+              <circle cx="-34" cy="14" r="22" fill="url(#cvRed)" class="cv-pulse"/>
+              <circle cx="-34" cy="14" r="5" fill="#ff7a55"/>
+            </g>
+
+            <!-- 網路節點散落 -->
+            <g stroke="#5fb0a6" stroke-opacity=".35" fill="none" stroke-dasharray="3 5"><path d="M70 180L130 250L96 330M520 160L470 245L540 310M90 620L170 580M510 640L430 590"/></g>
+            <g fill="#d9b43a"><circle cx="70" cy="180" r="3"/><circle cx="130" cy="250" r="3"/><circle cx="96" cy="330" r="3"/><circle cx="520" cy="160" r="3"/><circle cx="470" cy="245" r="3"/><circle cx="540" cy="310" r="3"/></g>
+
+            <!-- 標題 -->
+            <g class="cv-serif" text-anchor="middle">
+              <text x="300" y="680" font-size="128" font-weight="900" letter-spacing="26" fill="#000" fill-opacity=".5" transform="translate(4 5)">織網者</text>
+              <text x="300" y="680" font-size="128" font-weight="900" letter-spacing="26" fill="url(#cvGold)" style="text-indent:26px">織網者</text>
+            </g>
+            <path d="M130 712H270M330 712H470" stroke="#d9b43a" stroke-opacity=".6"/><path d="M300 703l9 9-9 9-9-9z" fill="#d05a3f"/>
+            <text class="cv-mono" x="300" y="752" text-anchor="middle" font-size="19" letter-spacing="9" fill="#5fb0a6">THE FABRIC WEAVER</text>
+            <text class="cv-serif" x="300" y="800" text-anchor="middle" font-size="19" letter-spacing="4" fill="#e8e2d0" fill-opacity=".85">誰織出了這張網，誰就決定了你看得見什麼。</text>
+            <text class="cv-mono" x="300" y="850" text-anchor="middle" font-size="12" letter-spacing="6" fill="#d9b43a" fill-opacity=".8">ROUTE ZERO DAY ・ 100 CHAPTERS</text>
+
+            <!-- 邊框 -->
+            <rect x="18" y="18" width="564" height="864" fill="none" stroke="#d9b43a" stroke-opacity=".55"/>
+            <rect x="26" y="26" width="548" height="848" fill="none" stroke="#d9b43a" stroke-opacity=".22"/>
+            <g stroke="#d9b43a" stroke-opacity=".8" fill="none"><path d="M18 44V18H44M556 18H582V44M582 856V882H556M44 882H18V856" stroke-width="2"/></g>
+          </svg>
+        </figure>
         <div class="progress-card" aria-label="閱讀進度">
           <div class="pc-head"><span class="pc-title">閱讀進度</span><span class="pc-pct" id="pcPct">0%</span></div>
           <div class="pc-bar"><div class="pc-fill" id="pcFill"></div></div>
